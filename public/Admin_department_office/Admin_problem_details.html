@@ -289,20 +289,21 @@
                 // const result = await response.text();
                 // const caption = result.caption;
                 const result = await response.json(); // Parse the response as JSON
-                const caption = result.caption; // Extract the caption from the result
-                console.log(caption);
-                await GeminiResponse(caption);
+                const des = result.caption; // Extract the caption from the result
+                console.log(des);
+                await GeminiResponse(des);
             } catch (error) {
                 console.error(error);
             }
         }
 
-        async function GeminiResponse(result) {
+        async function GeminiResponse(des) {
             const data = document.getElementById("Description").textContent;
-            const API_KEY = "AIzaSyC8VcvCvdcVUdq-P1IZ5qWPCjbqXhSEjis"; // Replace with your Google API Key
+            const API_KEY = "AIzaSyC8VcvCvdcVUdq-P1IZ5qWPCjbqXhSEjis"; 
             const genAI = new GoogleGenerativeAI(API_KEY);
             const model = genAI.getGenerativeModel({ model: "gemini-pro" });
-
+                const op=des;
+                
             //             const prompt = `provide the time and money using ${result} and ${data}
             // provide answer in points 
             // step1: provide estimate time and money taken to solve the problem money should be in indian rupees money should lie between 30000 to 100000 and time should also lie between 7 days to 20 days add a gap between the days,
@@ -311,7 +312,7 @@
             // step4: give details about how they solved it,
             // step5: also mention quantity and resources required,
             // step6: only in 3 lines.`;
-            const prompt = `provide the time and money using ${result} and ${data}
+            const prompt = `provide the time and money using ${op} and ${data}
             Please provide a detailed estimate for solving the specified problem, 
             ensuring that the time frame is between 7 to 20 days and the cost ranges from ₹30,000 to ₹80,000.\
              Describe how the Nagar Nigam will solve this problem, including the steps and processes they will undertake.
@@ -328,8 +329,10 @@
                 const GeminiResult = await model.generateContent(prompt);
                 const response = await GeminiResult.response;
                 const text = await response.text();
-                const cleanedText = text.replace(/[^\w\s,.!?]/g, '');
-                console.log(cleanedText);
+                // const cleanedText = text.replace(/[^\w\s,.!?]/g, '');
+                const cleanedText = text.replace(/\*/g, '');
+
+                // console.log(cleanedText);
                 document.getElementById("AI").textContent = cleanedText;
             } catch (error) {
                 console.error(error);

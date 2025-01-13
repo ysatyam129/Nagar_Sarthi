@@ -13,6 +13,77 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    body>.skiptranslate>iframe.skiptranslate {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    .goog-logo-link,
+    .gskiptranslate,
+    .goog-te-gadget span,
+    .goog-te-banner-frame,
+    #goog-gt-tt,
+    .goog-te-balloon-frame,
+    div#goog-gt- {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    .goog-te-gadget {
+        color: transparent !important;
+        font-size: 0px;
+    }
+
+    body>.skiptranslate {
+        display: none;
+    }
+
+    .goog-text-highlight {
+        background: none !important;
+        box-shadow: none !important;
+    }
+
+
+    #google_translate_element select {
+
+        color: #000000;
+        font-size: 15px;
+        border: none;
+        z-index: 10;
+        border-radius: 5px;
+        width: 350px;
+        height: 30px;
+        /* margin-left: 14px; */
+        position: relative;
+        left: 40px;
+        /* padding-left: 3233px; */
+        border: 1px solid grey;
+    }
+</style>
+<script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            autoDisplay: 'true',
+            layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+        }, 'google_translate_element');
+    }
+</script>
+<script src='//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'></script>
+
 </head>
 <body>
 
@@ -26,19 +97,42 @@
             <li><a href="../Admin_department_office/Admin_completed_problems.html">Completed</a></li>
             <li><a href="../Admin_department_office/Admin_accepted_problems.html">Accepted</a></li>
             <li><a href="../Admin_department_office/Admin_rejected_problems.html">Rejected </a></li>
+            <li><a href="https://vc-kohl.vercel.app/">Connect </a></li>
             <li style="font-size: 25px;"><i class="fas fa-bars" id="menu-icon"></i></li>
             <ul class="menu-options" id="menu-options">
-                <div style="border: 2px solid black; " id="menu-div">
-                    <div>
-                        <div
-                            style="background-image: url(../HOME_PAGE_IMAGES/sahilverma.jpg); background-size: cover; height: 90px; width: 90px; border-radius: 50%; margin: auto; margin-top: 20px; border: 1px solid black;">
-                        </div>
-                        <div>
-                            <h3 style="margin: auto;"> </h3>
-                        </div>
+                <div style="border: 2px solid black;" id="menu-div">
+                    <div style="text-align: center; padding: 20px;">
+                        <!-- Circular Image -->
+                        <img src="../User_home_page_images/9434619.jpg" alt="Centered Image"
+                            style="width: 90px; height: 90px; border-radius: 50%; display: block; margin: 0 auto;">
                     </div>
+                    <ul style="list-style-type: none; padding: 0;">
+
+                        <li style="height: 50px; background-color: transparent;">
+                            <h2 id="userName"
+                                style="font-weight: 100; font-size: 20px; margin-left: 160px; margin-bottom: 0;"></h2>
+                        </li>
+                        <li style="height: 50px; background-color: transparent;">
+                            <h2 style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Score:
+                                00</h2>
+                        </li>
+                        <li style="height: 50px; background-color: transparent;">
+                            <h2 id="userEmail"
+                                style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Email:
+                            </h2>
+                        </li>
+                        <li style="height: 50px; background-color: transparent;">
+                            <h2 style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Contact
+                                Us: nagarsarthi@gmail.com </h2>
+                        </li>
+                        <li style="height: 50px; background-color: transparent; text-align: center;">
+                            <h2 style="font-weight: 100; font-size: 15px; margin-bottom: 0;">Select the language</h2>
+                            <div id="google_translate_element" style="margin: 0 auto; margin-top: 3px;"></div>
+                        </li>
+                    </ul>
                 </div>
             </ul>
+
         </ul>
     </nav>
 
@@ -155,6 +249,14 @@
             } else {
                 menuOptions.style.display = 'none';
             }
+            fetch('/getAdminProfileInfo')
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data.firstName, data.lastName, data.email)
+                    document.getElementById('userName').innerText = `${data.firstName} ${data.lastName}`;
+                    document.getElementById('userEmail').innerText = `Email: ${data.email}`;
+                })
+                .catch(error => console.error('Error:', error));
         });
 
         document.addEventListener('click', function (event) {
