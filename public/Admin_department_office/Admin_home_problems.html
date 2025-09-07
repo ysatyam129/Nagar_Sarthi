@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Issues</title>
     <!-- <link rel="stylesheet" href="styles.css"> -->
-    <link rel="stylesheet" href="../Admin_department_office/Admin_home_problems.css">
+    <link rel="stylesheet" href="../Admin_department_office/Admin_home_problems_simple.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -103,27 +103,21 @@
                 <div style="border: 2px solid black;" id="menu-div">
                     <div style="text-align: center; padding: 20px;">
                         <!-- Circular Image -->
-                        <img src="../User_home_page_images/9434619.jpg" alt="Centered Image"
-                            style="width: 90px; height: 90px; border-radius: 50%; display: block; margin: 0 auto;">
+                        <img src="../User_home_page_images/9434619.jpg" alt="Profile Image"
+                            style="width: 90px; height: 90px; border-radius: 50%; display: block; margin: 0 auto; border: 3px solid #3498db;">
                     </div>
                     <ul style="list-style-type: none; padding: 0;">
-
-                        <li style="height: 50px; background-color: transparent;">
-                            <h2 id="userName"
-                                style="font-weight: 100; font-size: 20px; margin-left: 160px; margin-bottom: 0;"></h2>
+                        <li style="height: 40px; background-color: transparent; text-align: center;">
+                            <h2 id="userName" style="font-weight: 600; font-size: 18px; margin: 0; color: #2c3e50;"></h2>
+                        </li>
+                        <li style="height: 40px; background-color: transparent; text-align: center;">
+                            <h3 id="userEmail" style="font-weight: 400; font-size: 14px; margin: 0; color: #7f8c8d;"></h3>
+                        </li>
+                        <li style="height: 30px; background-color: transparent; text-align: center;">
+                            <p style="font-size: 12px; margin: 0; color: #95a5a6;">Admin Dashboard</p>
                         </li>
                         <li style="height: 50px; background-color: transparent;">
-                            <h2 style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Score:
-                                00</h2>
-                        </li>
-                        <li style="height: 50px; background-color: transparent;">
-                            <h2 id="userEmail"
-                                style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Email:
-                            </h2>
-                        </li>
-                        <li style="height: 50px; background-color: transparent;">
-                            <h2 style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Contact
-                                Us: nagarsarthi@gmail.com </h2>
+                            <h2 style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Contact Us: nagarsarthi@gmail.com</h2>
                         </li>
                         <li style="height: 50px; background-color: transparent; text-align: center;">
                             <h2 style="font-weight: 100; font-size: 15px; margin-bottom: 0;">Select the language</h2>
@@ -143,6 +137,10 @@
 
 
     <main class="content">
+        <div class="page-header">
+            <h1>Pending Problems</h1>
+            <p>Review and manage submitted issues</p>
+        </div>
         <div id="data-container">
             <!-- Data will be dynamically inserted here -->
         </div>
@@ -190,51 +188,230 @@
 
                         // Wrap card with anchor tag
                         const cardLink = document.createElement('a');
-                        cardLink.classList.add('card-link'); // Add class for styling
-                        cardLink.href = ` ../Admin_department_office/Admin_problem_details.html?id=${entry._id}`; // Pass ID in URL
+                        cardLink.classList.add('card-link');
+                        cardLink.href = ` ../Admin_department_office/Admin_problem_details.html?id=${entry._id}`;
                         cardLink.appendChild(card);
 
-                        const descriptionLabel = document.createElement('span');
-                        descriptionLabel.classList.add('label');
-                        descriptionLabel.textContent = "Description:";
-
-                        const description = document.createElement('span');
-                        description.textContent = entry.description;
-
+                        // Create image element
                         const image = document.createElement('img');
                         image.src = entry.imagePath;
-                        image.alt = 'Fetched Image';
+                        image.alt = 'Problem Image';
 
+                        // Create card content container
+                        const cardContent = document.createElement('div');
+                        cardContent.classList.add('card-content');
+
+                        // Create description section
+                        const descriptionSection = document.createElement('div');
+                        descriptionSection.classList.add('card-info');
+                        
+                        const descriptionLabel = document.createElement('span');
+                        descriptionLabel.classList.add('label');
+                        descriptionLabel.textContent = "Description";
+                        
+                        const description = document.createElement('span');
+                        description.textContent = entry.description;
+                        
+                        descriptionSection.appendChild(descriptionLabel);
+                        descriptionSection.appendChild(description);
+
+                        // Create address section
+                        const addressSection = document.createElement('div');
+                        addressSection.classList.add('card-info');
+                        
                         const addressLabel = document.createElement('span');
                         addressLabel.classList.add('label');
-                        addressLabel.textContent = "Address:";
-
+                        addressLabel.textContent = "Address";
+                        
                         const address = document.createElement('span');
                         address.textContent = entry.address;
+                        
+                        addressSection.appendChild(addressLabel);
+                        addressSection.appendChild(address);
 
-                        const dateLabel = document.createElement('span'); // Create span for date
+                        // Create date section
+                        const dateSection = document.createElement('div');
+                        dateSection.classList.add('card-date');
+                        
+                        const dateLabel = document.createElement('span');
                         dateLabel.classList.add('label');
-                        dateLabel.textContent = "Date:";
+                        dateLabel.textContent = "Submitted On";
+                        
+                        const date = document.createElement('span');
+                        date.textContent = new Date(entry.date).toLocaleDateString('en-IN', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        });
+                        
+                        dateSection.appendChild(dateLabel);
+                        dateSection.appendChild(date);
 
-                        const date = document.createElement('span'); // Create span for date value
-                        date.textContent = new Date(entry.date).toLocaleDateString(); // Convert date to local string format
+                        // Create status badge
+                        const statusBadge = document.createElement('div');
+                        statusBadge.classList.add('status-badge');
+                        statusBadge.textContent = 'Pending Review';
 
-                        // Append elements to the card
+                        // Append elements to card
                         card.appendChild(image);
-                        card.appendChild(descriptionLabel);
-                        card.appendChild(description);
-                        card.appendChild(document.createElement('br')); // Add line break
-                        card.appendChild(addressLabel);
-                        card.appendChild(address);
-                        card.appendChild(document.createElement('br')); // Add line break
-                        card.appendChild(dateLabel); // Append date label
-                        card.appendChild(date); // Append date value
+                        card.appendChild(statusBadge);
+                        card.appendChild(cardContent);
+                        
+                        cardContent.appendChild(descriptionSection);
+                        cardContent.appendChild(addressSection);
+                        cardContent.appendChild(dateSection);
 
                         // Append card to the data container
-                        dataContainer.appendChild(cardLink); // Append cardLink instead of card
+                        dataContainer.appendChild(cardLink);
                     });
                 })
                 .catch(error => console.error('Error fetching data:', error));
+        }
+
+        // Show loading state
+        function showLoadingState() {
+            const dataContainer = document.getElementById('data-container');
+            dataContainer.innerHTML = `
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <h3>Loading Problems...</h3>
+                    <p>Please wait while we fetch the latest issues</p>
+                </div>
+            `;
+        }
+
+        // Show empty state
+        function showEmptyState() {
+            const dataContainer = document.getElementById('data-container');
+            dataContainer.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <h3>No Pending Problems</h3>
+                    <p>All issues have been reviewed. Great work!</p>
+                </div>
+            `;
+        }
+
+        // Updated fetch function with loading states
+        function fetchDataAndDisplay() {
+            showLoadingState();
+            
+            fetch('/getAdminData')
+                .then(response => response.json())
+                .then(data => {
+                    const dataContainer = document.getElementById('data-container');
+                    dataContainer.innerHTML = '';
+
+                    const filteredData = data.filter(entry => !entry.accept && !entry.reject && !entry.hold);
+
+                    if (filteredData.length === 0) {
+                        showEmptyState();
+                        return;
+                    }
+
+                    // Add fade-in animation to cards
+                    filteredData.forEach((entry, index) => {
+                        setTimeout(() => {
+                            const card = document.createElement('div');
+                            card.classList.add('card');
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+
+                            const cardLink = document.createElement('a');
+                            cardLink.classList.add('card-link');
+                            cardLink.href = ` ../Admin_department_office/Admin_problem_details.html?id=${entry._id}`;
+                            cardLink.appendChild(card);
+
+                            const image = document.createElement('img');
+                            image.src = entry.imagePath;
+                            image.alt = 'Problem Image';
+
+                            const cardContent = document.createElement('div');
+                            cardContent.classList.add('card-content');
+
+                            const descriptionSection = document.createElement('div');
+                            descriptionSection.classList.add('card-info');
+                            
+                            const descriptionLabel = document.createElement('span');
+                            descriptionLabel.classList.add('label');
+                            descriptionLabel.textContent = "Description";
+                            
+                            const description = document.createElement('span');
+                            description.textContent = entry.description;
+                            
+                            descriptionSection.appendChild(descriptionLabel);
+                            descriptionSection.appendChild(description);
+
+                            const addressSection = document.createElement('div');
+                            addressSection.classList.add('card-info');
+                            
+                            const addressLabel = document.createElement('span');
+                            addressLabel.classList.add('label');
+                            addressLabel.textContent = "Location";
+                            
+                            const address = document.createElement('span');
+                            address.textContent = entry.address;
+                            
+                            addressSection.appendChild(addressLabel);
+                            addressSection.appendChild(address);
+
+                            const dateSection = document.createElement('div');
+                            dateSection.classList.add('card-date');
+                            
+                            const dateLabel = document.createElement('span');
+                            dateLabel.classList.add('label');
+                            dateLabel.textContent = "Submitted On";
+                            
+                            const date = document.createElement('span');
+                            date.textContent = new Date(entry.date).toLocaleDateString('en-IN', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric'
+                            });
+                            
+                            dateSection.appendChild(dateLabel);
+                            dateSection.appendChild(date);
+
+                            const statusBadge = document.createElement('div');
+                            statusBadge.classList.add('status-badge');
+                            statusBadge.textContent = 'Pending Review';
+
+                            // Create priority indicator
+                            const priorityIndicator = document.createElement('div');
+                            priorityIndicator.classList.add('priority-indicator');
+                            priorityIndicator.textContent = '!';
+
+                            card.appendChild(image);
+                            card.appendChild(statusBadge);
+                            card.appendChild(priorityIndicator);
+                            card.appendChild(cardContent);
+                            
+                            cardContent.appendChild(descriptionSection);
+                            cardContent.appendChild(addressSection);
+                            cardContent.appendChild(dateSection);
+
+                            dataContainer.appendChild(cardLink);
+
+                            // Animate card appearance
+                            setTimeout(() => {
+                                card.style.transition = 'all 0.5s ease';
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 50);
+                        }, index * 100);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    const dataContainer = document.getElementById('data-container');
+                    dataContainer.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">⚠️</div>
+                            <h3>Error Loading Data</h3>
+                            <p>Please refresh the page and try again</p>
+                        </div>
+                    `;
+                });
         }
 
         // Call the fetchDataAndDisplay function when the page loads

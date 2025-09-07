@@ -27,56 +27,219 @@
     display: block;
 }
 
+#data-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
 .card {
-    display: inline-block;
-    /* Set a width for each card with some spacing */
-    /* Add space around each card */
-    /* border: 1px solid #7e7e7e; */
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
     border-radius: 20px;
-    /* padding: 10px; */
-    margin-left: 70px;
-    
-    margin-top: 50px;
-    margin-bottom: 30px;
-    width: 350px;
-    /* box-shadow: rgb(204, 219, 232) 3px 3px 6px 0px inset, rgba(255, 255, 255, 0.5) -3px -3px 6px 1px inset; */
-    background-color: #EADBC8;
-    height: 420px;
-    /* box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px; */
-    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    height: 450px;
+    display: flex;
+    flex-direction: column;
 }
 
-/* Style for the image */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    border-color: #102C57;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #102C57, #4A90E2);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
 .card img {
-    /* margin-top: 10px; */
-    height: 300px;
     width: 100%;
-    margin-bottom: 5px;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 0;
+    transition: transform 0.3s ease;
+}
 
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 
-/* Additional styling for labels */
 .label {
-    font-weight: bold;
-    margin-bottom: 5px;
-    display: inline-block;
-    /* Display labels inline */
-    margin: right 5px;
-    margin-left: 20px;
-    gap: 10px;
-    /* Add some spacing between label and content */
+    font-weight: 600;
+    color: #102C57;
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-info {
+    margin-bottom: 15px;
+}
+
+.card-info span:not(.label) {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.5;
+    display: block;
+    margin-top: 5px;
+}
+
+.card-date {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.card-date .label {
+    color: #888;
+    font-size: 12px;
+}
+
+.card-date span:not(.label) {
+    color: #102C57;
+    font-weight: 500;
 }
 
 .card-link {
     text-decoration: none;
-    /* Remove underline */
-    color: inherit !important;
-    /* Inherit text color */
-    cursor: pointer;
-    /* Change cursor to pointer on hover */
+    color: inherit;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.card-link:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+.status-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 10px rgba(76, 175, 80, 0.3);
+}
+
+.loading-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #102C57;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: #666;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #102C57;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 1200px) {
+    #data-container {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    #data-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 20px;
+    }
+    
+    .card {
+        height: auto;
+        min-height: 400px;
+    }
+    
+    .page-header h1 {
+        font-size: 2rem;
+    }
+    
+    .page-header p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header {
+        padding: 30px 15px;
+    }
+    
+    .card {
+        min-height: 350px;
+    }
+    
+    .card img {
+        height: 200px;
+    }
 }
 
 
@@ -101,13 +264,38 @@ marquee {
 }
 
 body {
-    /* background-color: rgb(255, 255, 255); */
-    /* background-image: url("../Login_Register_Images/bg_image.png");
-    background-size: cover; */
-    background-color: #F0EBE3;
+    background: linear-gradient(135deg, #F0EBE3 0%, #E8DDD4 100%);
     font-family: 'Red Hat Text', sans-serif;
-    height: fit-content;
+    min-height: 100vh;
     overflow-x: hidden;
+    padding-top: 80px;
+}
+
+.content {
+    min-height: calc(100vh - 180px);
+    padding-bottom: 100px;
+}
+
+.page-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #102C57 0%, #1e4a72 100%);
+    color: white;
+    margin-bottom: 0;
+    box-shadow: 0 4px 20px rgba(16, 44, 87, 0.3);
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+}
+
+.page-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-weight: 300;
 }
 
 
@@ -169,17 +357,14 @@ body {
 
 
 .footer {
-    background: #0a766bbd;
+    background: linear-gradient(135deg, #102C57 0%, #1e4a72 100%);
     padding: 30px 0px;
-    font-family: 'Play', sans-serif;
+    font-family: 'Red Hat Text', sans-serif;
     text-align: center;
-    font-size: 25px;
-    height: 100px;
-    position: absolute;
-    width: 100%;
-    /* top: 2700px; */
-    border: 2px solid rgb(113, 112, 111);
-    border-radius: 15px;
+    font-size: 16px;
+    color: white;
+    margin-top: 50px;
+    box-shadow: 0 -4px 20px rgba(16, 44, 87, 0.2);
 }
 
 .footer .row {

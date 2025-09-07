@@ -28,11 +28,25 @@
             <li><a href="https://vc-kohl.vercel.app/">Connect </a></li>
             <li style="font-size: 25px;"><i class="fas fa-bars" id="menu-icon"></i></li>
                 <ul class="menu-options" id="menu-options">
-                    <div style="border: 2px solid black; " id="menu-div">
-                        <div>
-                            <div style="background-image: url(../HOME_PAGE_IMAGES/sahilverma.jpg); background-size: cover; height: 90px; width: 90px; border-radius: 50%; margin: auto; margin-top: 20px; border: 1px solid black;"></div>
-                            <div><h3 style="margin: auto;"> </h3></div>
+                    <div style="border: 2px solid black;" id="menu-div">
+                        <div style="text-align: center; padding: 20px;">
+                            <img src="../User_home_page_images/9434619.jpg" alt="Profile Image"
+                                style="width: 90px; height: 90px; border-radius: 50%; display: block; margin: 0 auto; border: 3px solid #3498db;">
                         </div>
+                        <ul style="list-style-type: none; padding: 0;">
+                            <li style="height: 40px; background-color: transparent; text-align: center;">
+                                <h2 id="userName" style="font-weight: 600; font-size: 18px; margin: 0; color: #2c3e50;"></h2>
+                            </li>
+                            <li style="height: 40px; background-color: transparent; text-align: center;">
+                                <h3 id="userEmail" style="font-weight: 400; font-size: 14px; margin: 0; color: #7f8c8d;"></h3>
+                            </li>
+                            <li style="height: 30px; background-color: transparent; text-align: center;">
+                                <p style="font-size: 12px; margin: 0; color: #95a5a6;">Admin Dashboard</p>
+                            </li>
+                            <li style="height: 50px; background-color: transparent;">
+                                <h2 style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Contact Us: nagarsarthi@gmail.com</h2>
+                            </li>
+                        </ul>
                     </div>
                 </ul>
         </ul>
@@ -43,8 +57,12 @@
 
 
     <!-- Other content of the website goes here -->
+    <div class="page-header">
+        <h1>Accepted Problems</h1>
+        <p>Issues approved for resolution</p>
+    </div>
 
-    <div id="data-container" style="margin-top: 100px;"></div>
+    <div id="data-container"></div>
 
 
     <footer >
@@ -82,70 +100,91 @@
                     const filteredData = data.filter(entry => entry.accept === true && entry.complete!=true);
 
                     // Loop through the filtered data array and create a card for each entry
-                    filteredData.forEach(entry => {
-                        const card = document.createElement('div');
-                card.classList.add('card');
+                    filteredData.forEach((entry, index) => {
+                        setTimeout(() => {
+                            const card = document.createElement('div');
+                            card.classList.add('card');
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(15px)';
 
-                // Wrap card with anchor tag
-                const cardLink = document.createElement('a');
-                cardLink.classList.add('card-link'); // Add class for styling
-                cardLink.href = `../Admin_department_office/Admin_work_form.html?id=${entry._id}`; // Pass ID in URL
-                cardLink.appendChild(card);  // Append card to the link
-                  
+                            const cardLink = document.createElement('a');
+                            cardLink.classList.add('card-link');
+                            cardLink.href = `../Admin_department_office/Admin_work_form.html?id=${entry._id}`;
+                            cardLink.appendChild(card);
 
-                        const image = document.createElement('img');
-                        image.src = entry.imagePath;
-                        image.alt = 'Fetched Image';
+                            // Create accepted icon
+                            const acceptedIcon = document.createElement('div');
+                            acceptedIcon.classList.add('accepted-icon');
+                            acceptedIcon.innerHTML = '✓';
 
-                        const descriptionLabel = document.createElement('span');
-                        descriptionLabel.classList.add('label');
-                        descriptionLabel.textContent = "Description:";
+                            // Create status badge
+                            const statusBadge = document.createElement('div');
+                            statusBadge.classList.add('status-badge');
+                            statusBadge.textContent = 'Accepted';
 
+                            const image = document.createElement('img');
+                            image.src = entry.imagePath;
+                            image.alt = 'Problem Image';
 
-                        const description = document.createElement('span');
-                        description.textContent = entry.description;
+                            const detailsContainer = document.createElement('div');
+                            detailsContainer.classList.add('details');
 
-                        const addressLabel = document.createElement('span');
-                        addressLabel.classList.add('label');
-                        addressLabel.textContent = "Address:";
+                            // Create description section
+                            const descriptionItem = document.createElement('div');
+                            descriptionItem.classList.add('info-item');
+                            const descriptionLabel = document.createElement('span');
+                            descriptionLabel.classList.add('label');
+                            descriptionLabel.textContent = 'Description';
+                            const description = document.createElement('span');
+                            description.textContent = entry.description;
+                            descriptionItem.appendChild(descriptionLabel);
+                            descriptionItem.appendChild(description);
 
-                        const address = document.createElement('span');
-                        address.textContent = entry.address;
+                            // Create address section
+                            const addressItem = document.createElement('div');
+                            addressItem.classList.add('info-item');
+                            const addressLabel = document.createElement('span');
+                            addressLabel.classList.add('label');
+                            addressLabel.textContent = 'Address';
+                            const address = document.createElement('span');
+                            address.textContent = entry.address;
+                            addressItem.appendChild(addressLabel);
+                            addressItem.appendChild(address);
 
-                        const dateLabel = document.createElement('span'); // Create span for date
-                        dateLabel.classList.add('label');
-                        dateLabel.textContent = "Date:";
+                            // Create date section
+                            const dateItem = document.createElement('div');
+                            dateItem.classList.add('info-item');
+                            const dateLabel = document.createElement('span');
+                            dateLabel.classList.add('label');
+                            dateLabel.textContent = 'Accepted On';
+                            const date = document.createElement('span');
+                            date.textContent = new Date(entry.date).toLocaleDateString('en-IN', {
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric'
+                            });
+                            dateItem.appendChild(dateLabel);
+                            dateItem.appendChild(date);
 
-                        const date = document.createElement('span'); // Create span for date value
-                        date.textContent = new Date(entry.date).toLocaleDateString(); // Convert date to local string format
+                            // Append elements to containers
+                            detailsContainer.appendChild(descriptionItem);
+                            detailsContainer.appendChild(addressItem);
+                            detailsContainer.appendChild(dateItem);
 
-                        const reasonLabel = document.createElement('span'); // Create span for reason
-                        reasonLabel.classList.add('label');
-                        reasonLabel.textContent = "Reason:";
+                            card.appendChild(acceptedIcon);
+                            card.appendChild(statusBadge);
+                            card.appendChild(image);
+                            card.appendChild(detailsContainer);
 
-                        const reason = document.createElement('span'); // Create span for reason value
-                        reason.textContent = entry.reason; // Get reason from backend
+                            dataContainer.appendChild(cardLink);
 
-                        const detailsContainer = document.createElement('div');
-                        detailsContainer.classList.add('details');
-
-                        // Append elements to the card
-                        card.appendChild(image);
-                        card.appendChild(detailsContainer);
-                        detailsContainer.appendChild(descriptionLabel);
-                        detailsContainer.appendChild(description);
-                        detailsContainer.appendChild(document.createElement('br')); // Add line break
-                        detailsContainer.appendChild(addressLabel);
-                        detailsContainer.appendChild(address);
-                        detailsContainer.appendChild(document.createElement('br')); // Add line break
-                        detailsContainer.appendChild(dateLabel); // Append date label
-                        detailsContainer.appendChild(date); // Append date value
-                        detailsContainer.appendChild(document.createElement('br')); // Add line break
-                        detailsContainer.appendChild(reasonLabel); // Append reason label
-                        detailsContainer.appendChild(reason); // Append reason value
-
-                        // Append card to the data container
-                        dataContainer.appendChild(cardLink);  // Append card instead of cardLink
+                            // Animate card appearance
+                            setTimeout(() => {
+                                card.style.transition = 'all 0.4s ease';
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 50);
+                        }, index * 80);
                     });
                 })
                 .catch(error => console.error('Error fetching data:', error));
@@ -163,6 +202,13 @@
     } else {
         menuOptions.style.display = 'none';
     }
+    fetch('/getAdminProfileInfo')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('userName').innerText = `${data.firstName} ${data.lastName}`;
+            document.getElementById('userEmail').innerText = `${data.email}`;
+        })
+        .catch(error => console.error('Error:', error));
 });
 
 document.addEventListener('click', function(event) {

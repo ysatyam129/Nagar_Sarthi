@@ -6,11 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nagar Sarthi - Issues Status</title>
    
-    <link rel="stylesheet" href="user_status_tracking.css">
+    <link rel="stylesheet" href="user_status_tracking_simple.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
         .icon{
             /* margin-top: 40px; */
+            position: relative;
+            top: 40px;
+        }
+        .icon {
             position: relative;
             top: 40px;
         }
@@ -19,7 +23,7 @@
 
 <body>
     <nav class="navbar hidden-text" id="animated-text">
-        <div class="navbar-brand" style="font-size: 42px; color :rgb(255, 255, 255); font-family: 'Playfair Display', sans-serif; font-weight: 200;">Nagar Sarthi</div>
+        <div class="navbar-brand">Nagar Sarthi</div>
         <ul class="navbar-nav">
             <li><a href="../User_portal/user_home.html">Home</a></li>
             <li><a href="../User_portal/User_Issues.html">Issues</a></li>
@@ -27,11 +31,25 @@
             <li><a href="#">Issue Status</a></li>
             <li style="font-size: 25px;"><i class="fas fa-bars" id="menu-icon"></i></li>
                 <ul class="menu-options" id="menu-options">
-                    <div style="border: 2px solid black; " id="menu-div">
-                        <div>
-                            <div style="background-image: url(HOME_PAGE_IMAGES/sahilverma.jpg); background-size: cover; height: 90px; width: 90px; border-radius: 50%; margin: auto; margin-top: 20px;"></div>
-                            <div><h3 style="margin: auto;"> </h3></div>
+                    <div style="border: 2px solid black;" id="menu-div">
+                        <div style="text-align: center; padding: 20px;">
+                            <img src="../User_home_page_images/9434619.jpg" alt="Profile Image"
+                                style="width: 90px; height: 90px; border-radius: 50%; display: block; margin: 0 auto; border: 3px solid #3498db;">
                         </div>
+                        <ul style="list-style-type: none; padding: 0;">
+                            <li style="height: 40px; background-color: transparent; text-align: center;">
+                                <h2 id="userName" style="font-weight: 600; font-size: 18px; margin: 0; color: black;"></h2>
+                            </li>
+                            <li style="height: 40px; background-color: transparent; text-align: center;">
+                                <h3 id="userEmail" style="font-weight: 400; font-size: 14px; margin: 0; color: black;"></h3>
+                            </li>
+                            <li style="height: 30px; background-color: transparent; text-align: center;">
+                                <p style="font-size: 12px; margin: 0; color: black;">User Dashboard</p>
+                            </li>
+                            <li style="height: 50px; background-color: transparent;">
+                                <h2 style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Contact Us: nagarsarthi@gmail.com</h2>
+                            </li>
+                        </ul>
                     </div>
                 </ul>
         </ul>
@@ -39,6 +57,11 @@
     
     
 
+        <div class="page-header">
+            <h1>Issue Status Tracking</h1>
+            <p>Track the progress of your submitted issues</p>
+        </div>
+        
         <main class="content">
             <div id="data-container">
                 <!-- Data will come  dynamically  here -->
@@ -168,22 +191,45 @@
                             statusLabel.classList.add('label');
                             statusLabel.textContent = "Status:";
 
-                            const statusText = document.createElement('span');
-                            statusText.textContent = status;
+                            const statusText = document.createElement('div');
+                            statusText.classList.add('status-text');
+                            
+                            if (status === 'Pending') {
+                                statusText.classList.add('status-pending');
+                                statusText.textContent = status;
+                            } else if (status === 'Accepted') {
+                                statusText.classList.add('status-accepted');
+                                statusText.textContent = status;
+                            } else if (status === 'Completed') {
+                                statusText.classList.add('status-completed');
+                                statusText.textContent = status;
+                            } else if (status === 'Rejected') {
+                                statusText.classList.add('status-rejected');
+                                statusText.textContent = status;
+                            }
 
                             // Create element for displaying remark
                             const remarkContainer = document.createElement('div');
-                            remarkContainer.classList.add('label');
-                            remarkContainer.textContent = "Remark: " + remark;
+                            if (remark && (status === "Completed" || status === "Rejected")) {
+                                remarkContainer.classList.add('remark-box');
+                                const remarkLabel = document.createElement('span');
+                                remarkLabel.classList.add('label');
+                                remarkLabel.textContent = status === "Rejected" ? "Rejection Reason" : "Completion Remark";
+                                const remarkText = document.createElement('span');
+                                remarkText.textContent = remark;
+                                remarkContainer.appendChild(remarkLabel);
+                                remarkContainer.appendChild(document.createElement('br'));
+                                remarkContainer.appendChild(remarkText);
+                            }
 
                             whatsapp.href = "https://web.whatsapp.com/"; // Set the WhatsApp website URL
                         whatsapp.target = "_blank"; // Open in a new tab
-                        whatsapp.innerHTML = '<img src="https://img.icons8.com/?size=256&id=16713&format=png" class="icon" alt="WhatsApp" style="width: 40px; height: 40px ;margin-right:1px">'; // Set the WhatsApp image
+                        whatsapp.innerHTML = '<img src="https://img.icons8.com/?size=256&id=16713&format=png" class="icon" alt="WhatsApp" style="width: 30px; height: 30px;">'; // Set the WhatsApp image
 
 
-                        twitter.href = "https://x.com/i/flow/login"; // Set the WhatsApp website URL
+                        twitter.href = "https://x.com/i/flow/login"; // Set the Twitter website URL
                         twitter.target = "_blank"; // Open in a new tab
-                        twitter.innerHTML = '<img src="https://img.icons8.com/?size=256&id=phOKFKYpe00C&format=png" class=" icon" alt="WhatsApp" style="width: 40px; height: 38px ;margin-left:10px ;">'; // Set the WhatsApp image
+                        twitter.innerHTML = '<img src="https://img.icons8.com/?size=256&id=phOKFKYpe00C&format=png" class="icon" alt="Twitter" style="width: 30px; height: 30px;">'; // Set the WhatsApp image
 
 
                             // Append elements to the content container
@@ -200,13 +246,19 @@
                             } // Add line break
                             contentContainer.appendChild(statusLabel);
                             contentContainer.appendChild(statusText);
-                            // Add line break
-
-                            // Append remark container if remark is available and status is Completed
+                            contentContainer.appendChild(statusContainer);
+                            
+                            // Append remark container if remark is available
                             if (remark && (status === "Completed" || status === "Rejected")) {
-                                contentContainer.appendChild(document.createElement('br')); // Add line break
                                 contentContainer.appendChild(remarkContainer);
                             }
+                            
+                            // Create social icons container
+                            const socialContainer = document.createElement('div');
+                            socialContainer.classList.add('social-icons');
+                            socialContainer.appendChild(whatsapp);
+                            socialContainer.appendChild(twitter);
+                            contentContainer.appendChild(socialContainer);
 
                             // Append image and content container to the info container
                             infoContainer.appendChild(image);
@@ -215,13 +267,10 @@
                             cardLink.appendChild(infoContainer);
                             
                             // Append link to the card
-                            contentContainer.appendChild(statusContainer);
                             card.appendChild(cardLink);
 
                             // Append card to the data container
                             dataContainer.appendChild(card);
-                            contentContainer.appendChild(whatsapp)
-                        contentContainer.appendChild(twitter)
                         }
                     );
                 })
@@ -240,6 +289,13 @@
     } else {
         menuOptions.style.display = 'none';
     }
+    fetch('/getUserProfileInfo')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('userName').innerText = `${data.firstName} ${data.lastName}`;
+            document.getElementById('userEmail').innerText = `${data.email}`;
+        })
+        .catch(error => console.error('Error:', error));
 });
 
 document.addEventListener('click', function(event) {

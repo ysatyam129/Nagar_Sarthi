@@ -7,11 +7,33 @@
 }
 
 body {
-    /* background-color: rgb(255, 255, 255); */
-    /* background-image: url(../Login_Register_Images/bg_image.png); */
-    background-color: #F0EBE3;
+    background: linear-gradient(135deg, #F0EBE3 0%, #E8DDD4 100%);
     overflow-x: hidden;
     font-family: 'Red Hat Text', sans-serif;
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+.page-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    color: white;
+    margin-bottom: 0;
+    box-shadow: 0 4px 20px rgba(108, 92, 231, 0.3);
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+}
+
+.page-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-weight: 300;
 }
 
 
@@ -130,55 +152,61 @@ body {
 
 }
 
-.data-container {
-    display: flex;
-    justify-content: space-evenly;
-    /* height: auto; */
-    width: 100%;
+#data-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 30px;
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 .card {
-    display: inline-block;
-    /* Display cards inline */
-    width: 400px;
-    /* Set a fixed width for each card */
-    /* background-color: rgb(194, 242, 249); */
-    background-color: #EADBC8;
-    border-radius: 10px;
-    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
-    /* box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset; */
-    /* box-shadow: rgb(204, 219, 232) 3px 3px 6px 0px inset, rgba(255, 255, 255, 0.5) -3px -3px 6px 1px inset; */
-    /* border: 1px solid grey; */
-
-
-    height: 500px;
-    /* Set a fixed height for each card */
-    vertical-align: top;
-    /* Align cards to the top of the line */
-    transition: transform 0.3s ease;
-    /* Add transition effect */
-    margin-left: 70px;
-    margin-top: 50px;
-    margin-right: 30px;
-    margin-bottom: 20px;
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    height: auto;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
 }
 
 .card:hover {
-    transform: scale(1.03);
-    transition: transform 300ms ease;
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
-/* Style for the image */
-.card img {
-    /* max-width: 100%; */
-    width: 100%;
-    height: 330px;
-    /* margin-top: 20px; */
-    margin-bottom: 5px;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+}
 
-    /* margin-left: 25px; */
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
 .content {
@@ -191,16 +219,100 @@ body {
 
 }
 
-/* Additional styling for labels */
 .label {
-    font-weight: bold;
-    margin-bottom: 5px;
-    margin-left: 20px;
+    font-weight: 600;
+    color: #6c5ce7;
+    font-size: 13px;
+    margin-bottom: 6px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-item {
+    margin-bottom: 12px;
+}
+
+.info-item span:not(.label) {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
+    display: block;
+    margin-top: 4px;
+}
+
+.status-container {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.status-accepted {
+    background: linear-gradient(135deg, #00b894, #00cec9);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 25px;
     text-align: center;
-    display: inline-block;
-    /* Display labels inline */
-    margin-right: 5px;
-    /* Add some spacing between label and content */
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 184, 148, 0.3);
+}
+
+.status-rejected {
+    background: linear-gradient(135deg, #e17055, #d63031);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 25px;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(225, 112, 85, 0.3);
+}
+
+.status-pending {
+    background: linear-gradient(135deg, #fdcb6e, #e17055);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 25px;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(253, 203, 110, 0.3);
+}
+
+.reason-box {
+    background: rgba(214, 48, 49, 0.1);
+    border-left: 4px solid #d63031;
+    padding: 12px 15px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 10px;
+}
+
+.reason-box .label {
+    color: #d63031;
+    font-weight: 700;
+}
+
+.reason-box span:not(.label) {
+    color: #721c24;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    #data-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 20px;
+    }
+    
+    .card {
+        min-height: 420px;
+    }
+    
+    .card img {
+        height: 240px;
+    }
+    
+    .card-content {
+        padding: 20px;
+    }
 }
 
 .loader {

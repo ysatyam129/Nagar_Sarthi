@@ -111,23 +111,19 @@
                 <div style="border: 2px solid black;" id="menu-div">
                     <div style="text-align: center; padding: 20px;">
                         <!-- Circular Image -->
-                        <img src="../User_home_page_images/9434619.jpg" alt="Centered Image"
-                            style="width: 90px; height: 90px; border-radius: 50%; display: block; margin: 0 auto;">
+                        <img src="../User_home_page_images/9434619.jpg" alt="Profile Image"
+                            style="width: 90px; height: 90px; border-radius: 50%; display: block; margin: 0 auto; border: 3px solid #3498db;">
                     </div>
                     <ul style="list-style-type: none; padding: 0;">
 
-                        <li style="height: 50px; background-color: transparent;">
-                            <h2 id="userName"
-                                style="font-weight: 100; font-size: 20px; margin-left: 160px; margin-bottom: 0;"></h2>
+                        <li style="height: 40px; background-color: transparent; text-align: center;">
+                            <h2 id="userName" style="font-weight: 600; font-size: 18px; margin: 0; color: black;"></h2>
                         </li>
-                        <li style="height: 50px; background-color: transparent;">
-                            <h2 style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Score:
-                                00</h2>
+                        <li style="height: 40px; background-color: transparent; text-align: center;">
+                            <h3 id="userEmail" style="font-weight: 400; font-size: 14px; margin: 0; color: black;"></h3>
                         </li>
-                        <li style="height: 50px; background-color: transparent;">
-                            <h2 id="userEmail"
-                                style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Email:
-                            </h2>
+                        <li style="height: 30px; background-color: transparent; text-align: center;">
+                            <p style="font-size: 12px; margin: 0; color: black;">User Dashboard</p>
                         </li>
                         <li style="height: 50px; background-color: transparent;">
                             <h2 style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Contact
@@ -336,7 +332,7 @@
                 .then(data => {
                     console.log(data.firstName, data.lastName, data.email)
                     document.getElementById('userName').innerText = `${data.firstName} ${data.lastName}`;
-                    document.getElementById('userEmail').innerText = `Email: ${data.email}`;
+                    document.getElementById('userEmail').innerText = `${data.email}`;
                 })
                 .catch(error => console.error('Error:', error));
         });

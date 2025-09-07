@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nagar Sarthi - Raise Issues</title>
     <script type="text/javascript" src="https://unpkg.com/webcam-easy@1.1.1/dist/webcam-easy.min.js"></script>
-    <link rel="stylesheet" href="../User_portal/User_raise_issue.css">
+    <link rel="stylesheet" href="../User_portal/User_raise_issue_new.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -41,15 +41,25 @@
                 <li><a href="../User_portal/User_status_tracking.html">Issue Status</a></li>
                 <li style="font-size: 25px;"><i class="fas fa-bars" id="menu-icon"></i></li>
                 <ul class="menu-options" id="menu-options">
-                    <div style="border: 2px solid black; " id="menu-div">
-                        <div>
-                            <div
-                                style="background-image: url(HOME_PAGE_IMAGES/sahilverma.jpg); background-size: cover; height: 90px; width: 90px; border-radius: 50%; margin: auto; margin-top: 20px;">
-                            </div>
-                            <div>
-                                <h3 style="margin: auto;"> </h3>
-                            </div>
+                    <div style="border: 2px solid black;" id="menu-div">
+                        <div style="text-align: center; padding: 20px;">
+                            <img src="../User_home_page_images/9434619.jpg" alt="Profile Image"
+                                style="width: 90px; height: 90px; border-radius: 50%; display: block; margin: 0 auto; border: 3px solid #3498db;">
                         </div>
+                        <ul style="list-style-type: none; padding: 0;">
+                            <li style="height: 40px; background-color: transparent; text-align: center;">
+                                <h2 id="userName" style="font-weight: 600; font-size: 18px; margin: 0; color: black;"></h2>
+                            </li>
+                            <li style="height: 40px; background-color: transparent; text-align: center;">
+                                <h3 id="userEmail" style="font-weight: 400; font-size: 14px; margin: 0; color: black;"></h3>
+                            </li>
+                            <li style="height: 30px; background-color: transparent; text-align: center;">
+                                <p style="font-size: 12px; margin: 0; color: black;">User Dashboard</p>
+                            </li>
+                            <li style="height: 50px; background-color: transparent;">
+                                <h2 style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Contact Us: nagarsarthi@gmail.com</h2>
+                            </li>
+                        </ul>
                     </div>
                 </ul>
             </ul>
@@ -57,32 +67,30 @@
 
 
 
-        <div
-            style="height: 600px; width: 1200px;  z-index: -100; position: absolute; top: 100px; left: 150px; border-radius: 20px; background-color: rgb(233, 233, 233); box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;">
-
+        <div class="page-header">
+            <h1>Raise New Issue</h1>
+            <p>Report problems in your area and help make your community better</p>
         </div>
 
-
         <main class="content">
-            <form id="myForm" action="/submitForm" method="post" style="margin-top: 100px; position: fixed; ">
+            <form id="myForm" action="/submitForm" method="post">
                 <div id="container">
-                    <div class="input-container"
-                        style="border: 1px solid black; padding-bottom: 20px; position: relative; top: 30px; background-color: #e6e6e6;">
-                        <input type="text" name="name" id="nameInput" placeholder="Name" style="margin-top: 30px;">
-                        <input type="tel" name="PhoneNumber" id="phoneInput" placeholder="Phone Number">
-                        <input type="email" name="email" id="emailInput" placeholder="Email">
-                        <input type="text" name="address" id="addressInput" placeholder="Address">
-                        <input type="text" name="district" id="cityInput" placeholder="City">
-                        <!-- New input for city -->
-                        <textarea name="description" id="descriptionBox" placeholder="Enter Description"></textarea>
-                        <select name="department" id="departmentInput">
-                            <option value="" selected disabled>Select Department</option>
-                            <option value="sach_barat">Sach Barat</option>
-                            <option value="pwd">PWD</option>
-                            <option value="water_department">Water Department</option>
-                            <option value="street_light">Street Light</option>
+                    <div class="input-container">
+                        <h3 class="form-title">Issue Details</h3>
+                        <input type="text" name="name" id="nameInput" placeholder="✨ Full Name" required>
+                        <input type="tel" name="PhoneNumber" id="phoneInput" placeholder="📱 Phone Number" required>
+                        <input type="email" name="email" id="emailInput" placeholder="📧 Email Address" required>
+                        <input type="text" name="address" id="addressInput" placeholder="🏠 Complete Address" required>
+                        <input type="text" name="district" id="cityInput" placeholder="🏙️ City" required>
+                        <textarea name="description" id="descriptionBox" placeholder="📝 Describe the issue in detail..." required></textarea>
+                        <select name="department" id="departmentInput" required>
+                            <option value="" selected disabled>🏢 Select Department</option>
+                            <option value="sach_barat">🚿 Sach Barat</option>
+                            <option value="pwd">🛣️ PWD</option>
+                            <option value="water_department">💧 Water Department</option>
+                            <option value="street_light">💡 Street Light</option>
                         </select>
-                        <input type="file" accept="image/jpeg, image/png" onchange="handleFile(this)">
+                        <input type="file" accept="image/jpeg, image/png" onchange="handleFile(this)" placeholder="📎 Upload Image">
                         <input type="hidden" name="uploadPath" id="uploadPath">
                         <input type="hidden" name="image" id="imageInput">
                         <input type="hidden" name="date" id="dateInput">
@@ -90,22 +98,20 @@
                         <input type="hidden" name="userid" id="userid">
                         <input type="hidden" name="latitude" id="latitude">
                         <input type="hidden" name="longitude" id="longitude">
-                        <input type="submit" value="Submit" onclick="addDateTime()"
-                            style="background-color: rgb(95, 219, 95);z-index: 999;">
+                        <input type="submit" value="🚀 Submit Issue" onclick="addDateTime()">
                     </div>
-                    <div>
-                        <video id="webcam" autoplay playsinline width="400" height="400"
-                            style="box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;"></video>
-                        <canvas id="canvas"></canvas>
+                    <div class="camera-container">
+                        <h3 class="camera-title">Capture Evidence</h3>
+                        <video id="webcam" autoplay playsinline width="400" height="400"></video>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                        <div class="contents">
+                            <div id="controls">
+                                <a id="snap" class="op" onclick="takePicture()">📸 Capture</a>
+                                <a class="op" onclick="flipcamera()">🔄 Flip</a>
+                            </div>
+                            <a class="op" id="snapButton" onclick="showWebcam()">📷 Retake</a>
+                        </div>
                     </div>
-                </div>
-                <div class="contents" style="margin-left: 400px; margin-top: -75px;">
-                    <div id="controls">
-                        <a id="snap" class="op" onclick="takePicture()">Snap</a>
-                        <a class="op" onclick="flipcamera()">Flip Camera</a>
-                    </div>
-                    <a class="op" id="snapButton" onclick="showWebcam()" style="margin-left: 10px;">Take Another
-                        Photo</a>
                 </div>
             </form>
         </main>
@@ -372,6 +378,13 @@
             } else {
                 menuOptions.style.display = 'none';
             }
+            fetch('/getUserProfileInfo')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('userName').innerText = `${data.firstName} ${data.lastName}`;
+                    document.getElementById('userEmail').innerText = `${data.email}`;
+                })
+                .catch(error => console.error('Error:', error));
         });
 
         document.addEventListener('click', function (event) {

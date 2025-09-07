@@ -17,14 +17,32 @@ marquee {
 }
 
 body {
-    /* background-color: rgb(255, 255, 255); */
-    /* background-image: url("../Login_Register_Images/bg_image.png");
-    background-size: cover; */
-    /* background-color: #d4f7ed; */
-    background-color: #F0EBE3;
-
+    background: linear-gradient(135deg, #F0EBE3 0%, #E8DDD4 100%);
     font-family: 'Red Hat Text', sans-serif;
-    height: fit-content;
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+.page-header {
+    text-align: center;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    margin-bottom: 0;
+    box-shadow: 0 4px 20px rgba(0, 123, 255, 0.3);
+}
+
+.page-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-family: 'Playfair Display', serif;
+}
+
+.page-header p {
+    font-size: 1rem;
+    opacity: 0.9;
+    font-weight: 300;
 }
 
 
@@ -216,62 +234,157 @@ body {
 
 
 #data-container {
-    display: flex;
-    flex-wrap: wrap;
-    /* justify-content: stretch; */
-    /* gap: 60px; */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 25px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .card {
-    width: 400px;
-    height: 180px;
-    border: 1px solid #585858;
-    border-radius: 20px;
-    padding: 10px;
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    border-radius: 16px;
+    padding: 20px;
     display: flex;
     flex-direction: row;
-    background-color: rgba(228, 228, 228, 0.955);
-    margin-left: 50px;
-    box-shadow: rgb(204, 219, 232) 3px 3px 6px 0px inset, rgba(255, 255, 255, 0.5) -3px -3px 6px 1px inset;
-    margin-top: 30px;
-    
+    align-items: flex-start;
+    gap: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    min-height: 140px;
+    max-height: 160px;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #007bff, #0056b3);
 }
 
 
 
-/* Style for the image */
 .card img {
-    width: 100px;
-    height: 100px;
+    width: 90px;
+    height: 90px;
     object-fit: cover;
-    margin-right: 10px;
-    margin-top: 20px;
-    border-radius: 5px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+.card:hover img {
+    transform: scale(1.03);
 }
 
 
 
-/* Additional styling for labels */
 .label {
-    font-weight: bold;
-    margin-bottom: 5px;
-    display: inline-block;
-    /* Display labels inline */
-    margin-right: 5px;
-    /* Add some spacing between label and content */
+    font-weight: 600;
+    color: #007bff;
+    font-size: 11px;
+    margin-bottom: 4px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .details {
-    margin-top: 10px;
-    /* Add margin between image and details */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-item span:not(.label) {
+    color: #555;
+    font-size: 13px;
+    line-height: 1.3;
+    margin-top: 1px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
 }
 
 .card-link {
     text-decoration: none;
-    /* Remove underline */
-    color: inherit !important;
-    /* Inherit text color */
-    cursor: pointer;
-    /* Change cursor to pointer on hover */
+    color: inherit;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.card-link:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+.status-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.accepted-icon {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+    #data-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 16px;
+    }
+    
+    .card {
+        min-height: 120px;
+        max-height: 140px;
+    }
+    
+    .card img {
+        width: 70px;
+        height: 70px;
+    }
 }
 

@@ -22,11 +22,25 @@
             <li><a href="../User_portal/User_status_tracking.html">Issue Status</a></li>
             <li style="font-size: 25px;"><i class="fas fa-bars" id="menu-icon"></i></li>
                 <ul class="menu-options" id="menu-options">
-                    <div style="border: 2px solid black; " id="menu-div">
-                        <div>
-                            <div style="background-image: url(HOME_PAGE_IMAGES/sahilverma.jpg); background-size: cover; height: 90px; width: 90px; border-radius: 50%; margin: auto; margin-top: 20px;"></div>
-                            <div><h3 style="margin: auto;"> </h3></div>
+                    <div style="border: 2px solid black;" id="menu-div">
+                        <div style="text-align: center; padding: 20px;">
+                            <img src="../User_home_page_images/9434619.jpg" alt="Profile Image"
+                                style="width: 90px; height: 90px; border-radius: 50%; display: block; margin: 0 auto; border: 3px solid #3498db;">
                         </div>
+                        <ul style="list-style-type: none; padding: 0;">
+                            <li style="height: 40px; background-color: transparent; text-align: center;">
+                                <h2 id="userName" style="font-weight: 600; font-size: 18px; margin: 0; color: black;"></h2>
+                            </li>
+                            <li style="height: 40px; background-color: transparent; text-align: center;">
+                                <h3 id="userEmail" style="font-weight: 400; font-size: 14px; margin: 0; color: black;"></h3>
+                            </li>
+                            <li style="height: 30px; background-color: transparent; text-align: center;">
+                                <p style="font-size: 12px; margin: 0; color: black;">User Dashboard</p>
+                            </li>
+                            <li style="height: 50px; background-color: transparent;">
+                                <h2 style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Contact Us: nagarsarthi@gmail.com</h2>
+                            </li>
+                        </ul>
                     </div>
                 </ul>
         </ul>
@@ -34,6 +48,11 @@
 
 
 
+        <div class="page-header">
+            <h1>My Issues</h1>
+            <p>Track and manage your submitted issues</p>
+        </div>
+        
         <main class="content" style="height: auto;">
             <div id="data-container" class="cards" style="height: auto;">
             
@@ -75,85 +94,106 @@
                     dataContainer.innerHTML = '';
 
                     // Loop through the data array and create a card for each entry
-                    data.forEach(entry => {
-                        const card = document.createElement('div');
-                        card.classList.add('card');
+                    data.forEach((entry, index) => {
+                        setTimeout(() => {
+                            const card = document.createElement('div');
+                            card.classList.add('card');
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
 
-                        const descriptionLabel = document.createElement('span');
-                        descriptionLabel.classList.add('label');
-                        descriptionLabel.textContent = "Description:";
+                            const image = document.createElement('img');
+                            image.src = entry.imagePath;
+                            image.alt = 'Issue Image';
 
-                        const description = document.createElement('span');
-                        description.textContent = entry.description;
+                            const cardContent = document.createElement('div');
+                            cardContent.classList.add('card-content');
 
-                        const image = document.createElement('img');
-                        image.src = entry.imagePath;
-                        image.alt = 'Fetched Image';
+                            // Create description section
+                            const descriptionItem = document.createElement('div');
+                            descriptionItem.classList.add('info-item');
+                            const descriptionLabel = document.createElement('span');
+                            descriptionLabel.classList.add('label');
+                            descriptionLabel.textContent = 'Description';
+                            const description = document.createElement('span');
+                            description.textContent = entry.description;
+                            descriptionItem.appendChild(descriptionLabel);
+                            descriptionItem.appendChild(description);
 
-                        const addressLabel = document.createElement('span');
-                        addressLabel.classList.add('label');
-                        addressLabel.textContent = "Address:";
+                            // Create address section
+                            const addressItem = document.createElement('div');
+                            addressItem.classList.add('info-item');
+                            const addressLabel = document.createElement('span');
+                            addressLabel.classList.add('label');
+                            addressLabel.textContent = 'Address';
+                            const address = document.createElement('span');
+                            address.textContent = entry.address;
+                            addressItem.appendChild(addressLabel);
+                            addressItem.appendChild(address);
 
-                        const address = document.createElement('span');
-                        address.textContent = entry.address;
+                            // Create date section
+                            const dateItem = document.createElement('div');
+                            dateItem.classList.add('info-item');
+                            const dateLabel = document.createElement('span');
+                            dateLabel.classList.add('label');
+                            dateLabel.textContent = 'Submitted On';
+                            const date = document.createElement('span');
+                            date.textContent = new Date(entry.date).toLocaleDateString('en-IN', {
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric'
+                            });
+                            dateItem.appendChild(dateLabel);
+                            dateItem.appendChild(date);
 
-                        const dateLabel = document.createElement('span'); // Create span for date
-                        dateLabel.classList.add('label');
-                        dateLabel.textContent = "Date:";
+                            // Create status section
+                            const statusContainer = document.createElement('div');
+                            statusContainer.classList.add('status-container');
+                            
+                            const statusDiv = document.createElement('div');
+                            
+                            if (entry.accept) {
+                                statusDiv.classList.add('status-accepted');
+                                statusDiv.textContent = '✓ Problem Accepted';
+                            } else if (entry.reject) {
+                                statusDiv.classList.add('status-rejected');
+                                statusDiv.textContent = '✗ Problem Rejected';
+                                
+                                // Add reason box for rejected items
+                                const reasonBox = document.createElement('div');
+                                reasonBox.classList.add('reason-box');
+                                const reasonLabel = document.createElement('span');
+                                reasonLabel.classList.add('label');
+                                reasonLabel.textContent = 'Rejection Reason';
+                                const reason = document.createElement('span');
+                                reason.textContent = entry.reason || 'No reason provided';
+                                reasonBox.appendChild(reasonLabel);
+                                reasonBox.appendChild(reason);
+                                statusContainer.appendChild(reasonBox);
+                            } else {
+                                statusDiv.classList.add('status-pending');
+                                statusDiv.textContent = '⏳ Waiting for Response';
+                            }
+                            
+                            statusContainer.appendChild(statusDiv);
 
-                        const Reajectlabel = document.createElement('span'); // Create span for date
-                        Reajectlabel.classList.add('label');
-                        Reajectlabel.textContent = "Reason";
-                        // const status = document.createElement('span');
-                        // descriion.textContent = entry.description;
+                            // Append elements to card
+                            cardContent.appendChild(descriptionItem);
+                            cardContent.appendChild(addressItem);
+                            cardContent.appendChild(dateItem);
+                            cardContent.appendChild(statusContainer);
 
+                            card.appendChild(image);
+                            card.appendChild(cardContent);
 
-                        const date = document.createElement('span'); // Create span for date value
-                        date.textContent = new Date(entry.date).toLocaleDateString(); // Convert date to local string format
+                            dataContainer.appendChild(card);
 
-                        // Append elements to the card
-                        card.appendChild(image);
-                        card.appendChild(descriptionLabel);
-                        card.appendChild(description);
-                        card.appendChild(document.createElement('br')); // Add line break
-                        card.appendChild(addressLabel);
-                        card.appendChild(address);
-                        card.appendChild(document.createElement('br')); // Add line break
-                        card.appendChild(dateLabel); // Append date label
-                        card.appendChild(date); // Append date value
-                        const statusLabel = document.createElement('span');
-                        statusLabel.classList.add('label');
-                        statusLabel.textContent = "Status:";
-
-                        const status = document.createElement('span');
-                        const reason= document.createElement('span');
-                        if (entry.accept) {
-                            status.textContent = `Problem Accepted ✔`;
-                            card.appendChild(document.createElement('br'));
-                            card.appendChild(statusLabel);
-                            card.appendChild(status);
-                        } else if (entry.reject) {
-                            status.textContent = `Problem Rejected ❌`;
-                            reason.textContent=entry.reason;
-                            card.appendChild(document.createElement('br'));
-                            card.appendChild(statusLabel);
-                            card.appendChild(status);
-                            card.appendChild(document.createElement('br'));
-                            card.appendChild(Reajectlabel);
-                            card.appendChild(reason);
-                        }
-                        else{
-                            status.textContent = `Waiting for Response`;
-                            card.appendChild(document.createElement('br'));
-                            card.appendChild(statusLabel);
-                            card.appendChild(status);
-                        }
-
-                        // Append status elements to the card
-
-                        // Append card to the data container
-                        dataContainer.appendChild(card);
-                   
+                            // Animate card appearance
+                            setTimeout(() => {
+                                card.style.transition = 'all 0.5s ease';
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 50);
+                        }, index * 100);
                     });
                 })
                 .catch(error => console.error('Error fetching data:', error));
@@ -171,6 +211,13 @@
     } else {
         menuOptions.style.display = 'none';
     }
+    fetch('/getUserProfileInfo')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('userName').innerText = `${data.firstName} ${data.lastName}`;
+            document.getElementById('userEmail').innerText = `${data.email}`;
+        })
+        .catch(error => console.error('Error:', error));
 });
 
     document.addEventListener('click', function(event) {

@@ -31,18 +31,35 @@
             <li><a href="https://vc-kohl.vercel.app/">Connect </a></li>
             <li style="font-size: 25px;"><i class="fas fa-bars" id="menu-icon"></i></li>
                 <ul class="menu-options" id="menu-options">
-                    <div style="border: 2px solid black; " id="menu-div">
-                        <div>
-                            <div style="background-image: url(../HOME_PAGE_IMAGES/sahilverma.jpg); background-size: cover; height: 90px; width: 90px; border-radius: 50%; margin: auto; margin-top: 20px; border: 1px solid black;"></div>
-                            <div><h3 style="margin: auto;"> </h3></div>
+                    <div style="border: 2px solid black;" id="menu-div">
+                        <div style="text-align: center; padding: 20px;">
+                            <img src="../User_home_page_images/9434619.jpg" alt="Profile Image"
+                                style="width: 90px; height: 90px; border-radius: 50%; display: block; margin: 0 auto; border: 3px solid #3498db;">
                         </div>
+                        <ul style="list-style-type: none; padding: 0;">
+                            <li style="height: 40px; background-color: transparent; text-align: center;">
+                                <h2 id="userName" style="font-weight: 600; font-size: 18px; margin: 0; color: #2c3e50;"></h2>
+                            </li>
+                            <li style="height: 40px; background-color: transparent; text-align: center;">
+                                <h3 id="userEmail" style="font-weight: 400; font-size: 14px; margin: 0; color: #7f8c8d;"></h3>
+                            </li>
+                            <li style="height: 30px; background-color: transparent; text-align: center;">
+                                <p style="font-size: 12px; margin: 0; color: #95a5a6;">Admin Dashboard</p>
+                            </li>
+                            <li style="height: 50px; background-color: transparent;">
+                                <h2 style="font-weight: 100; font-size: 15px; margin-left: 40px; margin-bottom: 0;">Contact Us: nagarsarthi@gmail.com</h2>
+                            </li>
+                        </ul>
                     </div>
                 </ul>
         </ul>
     </nav>
 
 <!-- Other content of the website goes here -->
-<br><br><br><br>
+<div class="page-header">
+    <h1>Completed Problems</h1>
+    <p>Successfully resolved issues and their solutions</p>
+</div>
 
 <div id="data-container">
 
@@ -84,62 +101,98 @@ function fetchDataAndDisplay() {
             const filteredData = data.filter(entry => entry.complete === true);
 
             // Loop through the filtered data array and create a card for each entry
-            filteredData.forEach(entry => {
-                const card = document.createElement('div');
-                card.classList.add('card');
+            filteredData.forEach((entry, index) => {
+                setTimeout(() => {
+                    const card = document.createElement('div');
+                    card.classList.add('card');
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
 
-                const image = document.createElement('img');
-                image.src = entry.imagePath;
-                image.alt = 'Fetched Image';
+                    // Create completion icon
+                    const completionIcon = document.createElement('div');
+                    completionIcon.classList.add('completion-icon');
+                    completionIcon.innerHTML = '✓';
 
-                const descriptionLabel = document.createElement('span');
-                descriptionLabel.classList.add('label');
-                descriptionLabel.textContent = "Description:";
+                    // Create status badge
+                    const statusBadge = document.createElement('div');
+                    statusBadge.classList.add('status-badge');
+                    statusBadge.textContent = 'Completed';
 
-                const description = document.createElement('span');
-                description.textContent = entry.description;
+                    const image = document.createElement('img');
+                    image.src = entry.imagePath;
+                    image.alt = 'Problem Image';
 
-                const addressLabel = document.createElement('span');
-                addressLabel.classList.add('label');
-                addressLabel.textContent = "Address:";
+                    const detailsContainer = document.createElement('div');
+                    detailsContainer.classList.add('details');
 
-                const address = document.createElement('span');
-                address.textContent = entry.address;
+                    // Create description section
+                    const descriptionItem = document.createElement('div');
+                    descriptionItem.classList.add('info-item');
+                    const descriptionLabel = document.createElement('span');
+                    descriptionLabel.classList.add('label');
+                    descriptionLabel.textContent = 'Description';
+                    const description = document.createElement('span');
+                    description.textContent = entry.description;
+                    descriptionItem.appendChild(descriptionLabel);
+                    descriptionItem.appendChild(description);
 
-                const dateLabel = document.createElement('span'); // Create span for date
-                dateLabel.classList.add('label');
-                dateLabel.textContent = "Date:";
+                    // Create address section
+                    const addressItem = document.createElement('div');
+                    addressItem.classList.add('info-item');
+                    const addressLabel = document.createElement('span');
+                    addressLabel.classList.add('label');
+                    addressLabel.textContent = 'Address';
+                    const address = document.createElement('span');
+                    address.textContent = entry.address;
+                    addressItem.appendChild(addressLabel);
+                    addressItem.appendChild(address);
 
-                const date = document.createElement('span'); // Create span for date value
-                date.textContent = new Date(entry.dateTime).toLocaleDateString(); // Convert date to local string format
+                    // Create date section
+                    const dateItem = document.createElement('div');
+                    dateItem.classList.add('info-item');
+                    const dateLabel = document.createElement('span');
+                    dateLabel.classList.add('label');
+                    dateLabel.textContent = 'Completed On';
+                    const date = document.createElement('span');
+                    date.textContent = new Date(entry.dateTime).toLocaleDateString('en-IN', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    dateItem.appendChild(dateLabel);
+                    dateItem.appendChild(date);
 
-                const reasonLabel = document.createElement('span'); // Create span for reason
-                reasonLabel.classList.add('label');
-                reasonLabel.textContent = "Remark:";
+                    // Create remark section
+                    const remarkItem = document.createElement('div');
+                    remarkItem.classList.add('info-item');
+                    const remarkLabel = document.createElement('span');
+                    remarkLabel.classList.add('label');
+                    remarkLabel.textContent = 'Remark';
+                    const remark = document.createElement('span');
+                    remark.textContent = entry.remark || 'No remarks provided';
+                    remarkItem.appendChild(remarkLabel);
+                    remarkItem.appendChild(remark);
 
-                const reason = document.createElement('span'); // Create span for reason value
-                reason.textContent = entry.remark; // Get reason from backend
+                    // Append elements to containers
+                    detailsContainer.appendChild(descriptionItem);
+                    detailsContainer.appendChild(addressItem);
+                    detailsContainer.appendChild(dateItem);
+                    detailsContainer.appendChild(remarkItem);
 
-                const detailsContainer = document.createElement('div');
-                detailsContainer.classList.add('details');
+                    card.appendChild(completionIcon);
+                    card.appendChild(statusBadge);
+                    card.appendChild(image);
+                    card.appendChild(detailsContainer);
 
-                // Append elements to the card
-                card.appendChild(image);
-                card.appendChild(detailsContainer);
-                detailsContainer.appendChild(descriptionLabel);
-                detailsContainer.appendChild(description);
-                detailsContainer.appendChild(document.createElement('br')); // Add line break
-                detailsContainer.appendChild(addressLabel);
-                detailsContainer.appendChild(address);
-                detailsContainer.appendChild(document.createElement('br')); // Add line break
-                detailsContainer.appendChild(dateLabel); // Append date label
-                detailsContainer.appendChild(date); // Append date value
-                detailsContainer.appendChild(document.createElement('br')); // Add line break
-                detailsContainer.appendChild(reasonLabel); // Append reason label
-                detailsContainer.appendChild(reason); // Append reason value
+                    dataContainer.appendChild(card);
 
-                // Append card to the data container
-                dataContainer.appendChild(card); // Append card instead of cardLink
+                    // Animate card appearance
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 100);
             });
         })
         .catch(error => console.error('Error fetching data:', error));
@@ -159,6 +212,13 @@ document.getElementById('menu-icon').addEventListener('click', function() {
     } else {
         menuOptions.style.display = 'none';
     }
+    fetch('/getAdminProfileInfo')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('userName').innerText = `${data.firstName} ${data.lastName}`;
+            document.getElementById('userEmail').innerText = `${data.email}`;
+        })
+        .catch(error => console.error('Error:', error));
 });
 
 document.addEventListener('click', function(event) {
